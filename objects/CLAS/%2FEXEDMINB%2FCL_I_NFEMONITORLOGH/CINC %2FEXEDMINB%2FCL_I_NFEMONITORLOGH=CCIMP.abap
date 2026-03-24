@@ -664,10 +664,15 @@ class lhc__nfemonitorh implementation.
                                                                         number   = 025
                                                                         severity = if_abap_behv_message=>severity-success
                                                                         v1       = ls_header-EntradaMercadoria )->if_message~get_text( ) ) ).
+
+            ls_header-Atividade = 0800.
           endif.
         endif.
 
-      else.
+      endif.
+
+      if ls_header-Atividade = 0800.
+
         "Executa Miro
         clear: ls_failed, ls_reported.
         lhc_tabs_operations=>get_assist_ref( )->executar_miro( exporting is_header = ls_header
@@ -692,13 +697,23 @@ class lhc__nfemonitorh implementation.
 
         else.
           ls_header-Status = 3. condense ls_header-Status no-gaps.
+          loop at ls_reported-_nfemonitorh into report_em.
+            lhc_tabs_operations=>register_historico(
+              exporting
+                i_historico = value #( IdNFe = ls_header-ChaveNFe
+                                       Etapa = ls_header-atividade
+                                       Status = ls_header-Status
+                                       Descricao = report_em-%msg->if_message~get_text( ) ) ).
+
+          endloop.
+
           lhc_tabs_operations=>register_historico(
                 exporting
                   i_historico = value #( IdNFe = ls_header-ChaveNFe
                                          Etapa = ls_header-atividade
                                          Status = ls_header-Status
                                          Descricao = me->new_message( id = lhc_tabs_operations=>cc_classe_msg
-                                                                      number   = 026
+                                                                      number   = 028
                                                                       severity = if_abap_behv_message=>severity-success )->if_message~get_text( ) ) ).
 
           ls_header-Atividade = 0900.
@@ -730,7 +745,6 @@ class lhc__nfemonitorh implementation.
     endif.
 
     loop at lt_header into data(ls_header).
-      ls_header-Atividade = 0800.
       lhc_tabs_operations=>get_assist_ref( )->executar_miro( exporting is_header = ls_header
                                                                        it_items  = value #( for item in lt_items where ( ChaveNFe = ls_header-ChaveNFe ) ( item ) )
                                                              changing  mapped    = ls_mapped
@@ -753,13 +767,23 @@ class lhc__nfemonitorh implementation.
 
       else.
         ls_header-Status = 3. condense ls_header-Status no-gaps.
+        loop at ls_reported-_nfemonitorh into report_em.
+          lhc_tabs_operations=>register_historico(
+            exporting
+              i_historico = value #( IdNFe = ls_header-ChaveNFe
+                                     Etapa = ls_header-atividade
+                                     Status = ls_header-Status
+                                     Descricao = report_em-%msg->if_message~get_text( ) ) ).
+
+        endloop.
+
         lhc_tabs_operations=>register_historico(
               exporting
                 i_historico = value #( IdNFe = ls_header-ChaveNFe
                                        Etapa = ls_header-atividade
                                        Status = ls_header-Status
                                        Descricao = me->new_message( id = lhc_tabs_operations=>cc_classe_msg
-                                                                    number   = 026
+                                                                    number   = 028
                                                                     severity = if_abap_behv_message=>severity-success )->if_message~get_text( ) ) ).
 
         ls_header-Atividade = 0900.
