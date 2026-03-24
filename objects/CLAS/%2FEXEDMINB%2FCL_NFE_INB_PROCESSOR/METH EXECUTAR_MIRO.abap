@@ -177,7 +177,7 @@
 
          data(lv_response) = lcl_api_hub_read=>post_supplier_invoice( ls_business_data ).
 
-         if lv_response-code ne 200.
+         if lv_response-code ne 201.
            failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
                                             %key = value #( chavenfe = is_header-ChaveNFe )
                                             %action-etapa_800 = if_abap_behv=>mk-on ) ).

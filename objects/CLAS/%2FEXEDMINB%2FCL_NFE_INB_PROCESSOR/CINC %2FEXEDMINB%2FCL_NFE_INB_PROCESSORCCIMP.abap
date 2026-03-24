@@ -189,6 +189,22 @@ class lcl_api_hub_read implementation.
         lo_client->get_http_request( )->append_text( data = ajust_expands( /ui2/cl_json=>serialize( data = data pretty_name = /ui2/cl_json=>pretty_mode-pascal_case ) ) ).
 
         data(response) = lo_client->execute( if_web_http_client=>post ).
+        if response is bound.
+          data(status) = response->get_status( ).
+          if status-code eq 201.
+            data(miro) = lcl_tools=>get_miro_from_response( response->get_text( ) ).
+            if miro is not initial.
+              register_message( msg = lcl_tools=>new_message( id = '/EXEDMINB/NFE_MSGS'
+                                                              number = 027
+                                                              severity = lcl_tools=>ms-success
+                                                              v1 = miro ) ).
+
+              return response->get_status( ).
+              exit.
+            endif.
+          endif.
+        endif.
+
         data(msg) = lcl_tools=>trata_html_text( response->get_text( ) ).
 
         if strlen( msg ) gt 49.
@@ -435,6 +451,13 @@ class lcl_tools implementation.
                                                                                                                     severity = lcl_tools=>ms-information
                                                                                                                     text = line-message
                                                                                                                   ) ) ).
+  endmethod.
+
+  method get_miro_from_response.
+    split text_resp at '<d:SupplierInvoice>' into data(trash) data(msg).
+    if msg is not initial.
+      split msg at '</d:SupplierInvoice>' into miro msg.
+    endif.
   endmethod.
 
   method split_code_msg.

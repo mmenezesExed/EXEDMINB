@@ -72,4 +72,7 @@ class lcl_tools definition.
     class-methods split_code_msg importing code       type string
                                            opt        type i
                                  returning value(ret) type string.
+
+    class-methods get_miro_from_response importing text_resp type string
+                                         returning value(miro) type string.
 endclass.
