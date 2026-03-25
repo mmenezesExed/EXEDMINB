@@ -149,7 +149,7 @@
                                              br_nfauthzn_protocol_numbe  = ls_protocolo-nProt
                                              br_nfauthzn_protocol_num_2  = ls_protocolo-nProt
                                              br_nfe_random_number        = is_header-ChaveNFe+34(9)
-                                             br_nftype                   = '' "Validar com cliente
+                                             br_nftype                   = 'YA'
                                              br_nota_fiscal              = is_header-NumeroNFe
              )
              to_suplr_invc_item_pur_ord = value #( for item in lt_PurchaseOrderItemsDatas index into idx (
