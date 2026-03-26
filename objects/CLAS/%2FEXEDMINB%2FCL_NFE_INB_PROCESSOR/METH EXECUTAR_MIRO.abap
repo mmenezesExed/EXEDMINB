@@ -127,6 +127,14 @@
            return.
          endif.
 
+         data(numeronfe) = is_header-NumeroNFe.
+         data(Serie) = is_header-Serie.
+
+         shift numeronfe left deleting leading '0'.
+         shift Serie left deleting leading '0'.
+         condense numeronfe no-gaps.
+         condense Serie no-gaps.
+
 *       Prepare business data
          ls_business_data = value #(
              Company_code                = lt_PurchaseOrderItemsDatas[ 1 ]-Companycode
@@ -135,7 +143,7 @@
              invoice_gross_amount        = is_header-ValorTotalNFe
              invoicing_party             = lt_PurchaseOrderItemsDatas[ 1 ]-Supplier
              posting_date                = lcl_tools=>convert_abap_timestamp_2_epoch( iv_date = cl_abap_context_info=>get_system_date( ) )
-             supplier_invoice_idby_invc  = |{ is_header-NumeroNFe }{ is_header-Serie }|
+             supplier_invoice_idby_invc  = |{ numeronfe }-{ Serie }|
              accounting_document_type    = 'RE'
              tax_is_calculated_automati  = abap_true
              direct_quoted_exchange_rat  = lt_PurchaseOrderItemsDatas[ 1 ]-ExchangeRate
