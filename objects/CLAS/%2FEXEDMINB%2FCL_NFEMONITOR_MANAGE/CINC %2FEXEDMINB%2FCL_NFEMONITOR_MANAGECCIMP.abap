@@ -633,6 +633,9 @@ class lhc__nfemonitorh implementation.
     endif.
 
     loop at lt_header into data(ls_header).
+
+      """""""" SIMULA IMPOSTOS """"""""
+
       if lhc_tabs_operations=>is_processar is not initial.
         ls_header-Status = 3.
 

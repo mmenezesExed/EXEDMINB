@@ -1,65 +1,65 @@
-   method eliminar_item.
-     if it_keys is initial.
+   METHOD eliminar_item.
+     IF it_keys IS INITIAL.
        "Raise Error
-       exit.
-     endif.
+       EXIT.
+     ENDIF.
 
-     read entities of /exedminb/i_nfemonitorh
-       in local mode
-       entity _nfemonitori
-       all fields
-       with value #( ( %tky = it_keys[ 1 ]-%tky ) )
-       result data(lt_nfe_item_data).
+     READ ENTITIES OF /exedminb/i_nfemonitorh
+       IN LOCAL MODE
+       ENTITY _nfemonitori
+       ALL FIELDS
+       WITH VALUE #( ( %tky = it_keys[ 1 ]-%tky ) )
+       RESULT DATA(lt_nfe_item_data).
 
-     if lt_nfe_item_data is initial.
+     IF lt_nfe_item_data IS INITIAL.
        "Raise Error
-       exit.
-     endif.
+       EXIT.
+     ENDIF.
 
-     data(ls_nfe_item_data) = lt_nfe_item_data[ 1 ].
+     DATA(ls_nfe_item_data) = lt_nfe_item_data[ 1 ].
 
-     read entities of /exedminb/i_nfemonitorh
-       in local mode
-       entity _nfemonitori
-       all fields
-       with value #( ( ChaveNFe = ls_nfe_item_data-ChaveNFe
+     READ ENTITIES OF /exedminb/i_nfemonitorh
+       IN LOCAL MODE
+       ENTITY _nfemonitori
+       ALL FIELDS
+       WITH VALUE #( ( ChaveNFe = ls_nfe_item_data-ChaveNFe
                        ItemNFe = ls_nfe_item_data-ItemNFe ) )
-       result data(lt_nfe_all_itens).
+       RESULT DATA(lt_nfe_all_itens).
 
      "Se n encontrou, ou tem apenas 1, tem algo errado com a chave
-     if lines( lt_nfe_all_itens ) between 0 and 1.
+     IF lines( lt_nfe_all_itens ) BETWEEN 0 AND 1.
        "Raise Error
-       exit.
+       EXIT.
 
        "Se possui 2 linhas, exclui as  duas para na busca pegar a original da NFe
-     elseif lines( lt_nfe_all_itens ) eq 2.
-       modify entity in local mode /exedminb/i_nfemonitori
-         delete from corresponding #( lt_nfe_all_itens ).
+     ELSEIF lines( lt_nfe_all_itens ) EQ 2.
+       MODIFY ENTITY IN LOCAL MODE /exedminb/i_nfemonitori
+         DELETE FROM CORRESPONDING #( lt_nfe_all_itens ).
 
        "Se possuir mais de 2, exclui a selecionada e redistribui a qtd para o primeiro item
-     else.
-       modify entity in local mode /exedminb/i_nfemonitori
-         delete from value #( ( corresponding #( ls_nfe_item_data ) ) ).
+     ELSE.
+       MODIFY ENTITY IN LOCAL MODE /exedminb/i_nfemonitori
+         DELETE FROM VALUE #( ( CORRESPONDING #( ls_nfe_item_data ) ) ).
 
        "Se excluiu a primeira linha, ditribui na segunda
-       if line_exists( lt_nfe_all_itens[ ItemIdDiv = cond #( when ls_nfe_item_data-ItemIdDiv = 10 then 20 else 10 ) ] ).
-         data(ls_item_div_to_chg) = lt_nfe_all_itens[ ItemIdDiv = cond #( when ls_nfe_item_data-ItemIdDiv = 10 then 20 else 10 ) ].
-       else.
+       IF line_exists( lt_nfe_all_itens[ ItemIdDiv = COND #( WHEN ls_nfe_item_data-ItemIdDiv = 10 THEN 20 ELSE 10 ) ] ).
+         DATA(ls_item_div_to_chg) = lt_nfe_all_itens[ ItemIdDiv = COND #( WHEN ls_nfe_item_data-ItemIdDiv = 10 THEN 20 ELSE 10 ) ].
+       ELSE.
          "Raise Error
-         exit.
-       endif.
+         EXIT.
+       ENDIF.
 
-       modify entity in local mode /exedminb/i_nfemonitori
-         update from value #( (  ChaveNFe = ls_item_div_to_chg-ChaveNFe
+       MODIFY ENTITY IN LOCAL MODE /exedminb/i_nfemonitori
+         UPDATE FROM VALUE #( (  ChaveNFe = ls_item_div_to_chg-ChaveNFe
                                   ItemNFe = ls_item_div_to_chg-ItemNFe
                                 ItemIdDiv = ls_item_div_to_chg-ItemIdDiv
                                Quantidade = ls_item_div_to_chg-Quantidade + ls_nfe_item_data-Quantidade
                                 Valoricms = ls_item_div_to_chg-Valoricms + ls_nfe_item_data-Valoricms
                                      Lote = ls_item_div_to_chg-Lote
-                                 %control = value #( Quantidade = if_abap_behv=>mk-on
+                                 %control = VALUE #( Quantidade = if_abap_behv=>mk-on
                                                      Lote = if_abap_behv=>mk-on
                                                      Valoricms = if_abap_behv=>mk-on ) ) ).
 
-     endif.
+     ENDIF.
 
-   endmethod.
+   ENDMETHOD.

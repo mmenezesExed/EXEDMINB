@@ -1,25 +1,25 @@
-   method revalida_autorizacao.
-     if is_busca_status eq abap_true.
+   METHOD revalida_autorizacao.
+     IF is_busca_status EQ abap_true.
        "Busca status NF
-       try.
-           /exedminb/cl_tax_integ_hub=>get_nfe_xml( exporting i_accessKey   = conv string( iv_chave )
-                                                    importing e_xml_xstring = data(nfe_xstring) ).
+       TRY.
+           /exedminb/cl_tax_integ_hub=>get_nfe_xml( EXPORTING i_accessKey   = CONV string( iv_chave )
+                                                    IMPORTING e_xml_xstring = DATA(nfe_xstring) ).
 
-           if nfe_xstring is not initial.
-             cv_cStatus = /exedminb/cl_tax_integ_hub=>extract_status_xml( exporting i_xml_xstring = nfe_xstring ).
-           endif.
+           IF nfe_xstring IS NOT INITIAL.
+             cv_cStatus = /exedminb/cl_tax_integ_hub=>extract_status_xml( EXPORTING i_xml_xstring = nfe_xstring ).
+           ENDIF.
 
-         catch cx_root into data(oref_error_nfe_status_update).
-           failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = iv_chave )
+         CATCH cx_root INTO DATA(oref_error_nfe_status_update).
+           failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = iv_chave )
                                           %action-etapa_600 = if_abap_behv=>mk-on ) ).
-           reported-_nfemonitorh = value #( ( %key = value #( chavenfe = iv_chave )
+           reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = iv_chave )
                                               %msg = lcl_tools=>new_message(
                                                        number   = 021
                                                        severity = lcl_tools=>ms-information ) ) ).
 
-           return.
+           RETURN.
 
-       endtry.
-     endif.
-   endmethod.
+       ENDTRY.
+     ENDIF.
+   ENDMETHOD.

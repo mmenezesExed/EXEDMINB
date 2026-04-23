@@ -1,6 +1,6 @@
-   method map_nfeh_tables_to_entity.
-     r_entity = corresponding #( i_nfeheader
-        mapping
+   METHOD map_nfeh_tables_to_entity.
+     r_entity = CORRESPONDING #( i_nfeheader
+        MAPPING
           ChaveNFe           = Id
           Status             = statusProc
           Empresa            = bukrs
@@ -14,30 +14,30 @@
           Fatura             = miro
           Delivery           = delivery ).
 
-     r_entity = corresponding #(
-         base ( r_entity )
+     r_entity = CORRESPONDING #(
+         BASE ( r_entity )
          i_nfeprotocolo
-       mapping
+       MAPPING
          StatusNFe = cStat ).
 
-     r_entity = corresponding #(
-         base ( r_entity )
+     r_entity = CORRESPONDING #(
+         BASE ( r_entity )
          i_nfeissuer
-       mapping
+       MAPPING
          Emitente      = cnpj
          NomeEmitente  = xNome ).
 
-     r_entity = corresponding #(
-         base ( r_entity )
+     r_entity = CORRESPONDING #(
+         BASE ( r_entity )
          i_nferecipient
-       mapping
+       MAPPING
          Destinatario      = cnpj_cpf
          NomeDestinatario  = xNome ).
 
-     r_entity = corresponding #(
-         base ( r_entity )
+     r_entity = CORRESPONDING #(
+         BASE ( r_entity )
          i_nfeicmstaxtot
-       mapping
+       MAPPING
          ValorTotalNFe     = vNF
          ValorTotalICMS    = vICMS
          ValorTotalIPI     = vIPI
@@ -45,4 +45,4 @@
          ValorFrete        = vFrete
          ValorSeguro       = vSeg
          ValorOutrasDesp   = vOutro ).
-   endmethod.
+   ENDMETHOD.

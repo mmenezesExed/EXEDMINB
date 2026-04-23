@@ -1,15 +1,15 @@
-   method inicializar_novas_nfs.
-     data: failed   type yt_failed,
-           reported type yt_resported,
-           mapped   type yt_mapped.
+   METHOD inicializar_novas_nfs.
+     DATA: failed   TYPE yt_failed,
+           reported TYPE yt_resported,
+           mapped   TYPE yt_mapped.
 
-     data lt_nfeitem type tt_nfeitem.
-     data lt_historico type table of /exedminb/i_historico.
+     DATA lt_nfeitem TYPE tt_nfeitem.
+     DATA lt_historico TYPE TABLE OF /exedminb/i_historico.
 
      lt_nfeitem = it_nfeitem.
 
      me->map_nfei_tables_to_entity(
-       exporting
+       EXPORTING
          i_nfeitem    = it_nfeitem
          i_icms00     = it_icms00
          i_icms02     = it_icms02
@@ -33,353 +33,353 @@
          i_cofins     = it_cofins
          i_cofinsst   = it_cofinsst
          i_icmsufdest = it_icmsufdest
-       importing
-         e_entity     = data(lt_nfemonitori)
+       IMPORTING
+         e_entity     = DATA(lt_nfemonitori)
      ).
 
-     if it_nfeheader is not initial.
-       data lt_final_nfeheader type tt_nfeheader.
+     IF it_nfeheader IS NOT INITIAL.
+       DATA lt_final_nfeheader TYPE tt_nfeheader.
 
-       select id from /EXEDMINB/t_nfeheader
-         for all entries in @it_nfeheader
-         where id eq @it_nfeheader-Id
-         into table @data(lt_nfe_ja_registrada).
+       SELECT id FROM /EXEDMINB/t_nfeheader
+         FOR ALL ENTRIES IN @it_nfeheader
+         WHERE id EQ @it_nfeheader-Id
+         INTO TABLE @DATA(lt_nfe_ja_registrada).
 
-       loop at it_nfeheader into data(ls_nfeheader).
-         if lines( lt_nfe_ja_registrada ) gt 0 and
+       LOOP AT it_nfeheader INTO DATA(ls_nfeheader).
+         IF lines( lt_nfe_ja_registrada ) GT 0 AND
             line_exists( lt_nfe_ja_registrada[ id = ls_nfeheader-Id ] ).
-           delete lt_nfeitem where id = ls_nfeheader-Id.
+           DELETE lt_nfeitem WHERE id = ls_nfeheader-Id.
 
-           continue.
-         endif.
+           CONTINUE.
+         ENDIF.
 
-         append ls_nfeheader to lt_final_nfeheader assigning field-symbol(<f_nfeheader>).
+         APPEND ls_nfeheader TO lt_final_nfeheader ASSIGNING FIELD-SYMBOL(<f_nfeheader>).
 
-         append value #( IdNFe = <f_nfeheader>-Id
+         APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                          Etapa = 0001
                          Status = 3
                          Descricao = lcl_tools=>new_message(
                                        number   = 100
                                        severity = lcl_tools=>ms-success
-                                     )->if_message~get_text( ) ) to lt_historico.
+                                     )->if_message~get_text( ) ) TO lt_historico.
 
          <f_nfeheader>-processo = 'Compra de Material'.
          <f_nfeheader>-atividade = 100.
 
          "Valida Status NF
-         if line_exists( it_nfeprot[ Id = <f_nfeheader>-Id ] ).
-           if it_nfeprot[ Id = <f_nfeheader>-Id ]-cStat = '100'.
+         IF line_exists( it_nfeprot[ Id = <f_nfeheader>-Id ] ).
+           IF it_nfeprot[ Id = <f_nfeheader>-Id ]-cStat = '100'.
              "NF liberada
              <f_nfeheader>-statusProc = 3.
-             append value #( IdNFe = <f_nfeheader>-Id
+             APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                              Etapa = <f_nfeheader>-atividade
                              Status = <f_nfeheader>-statusProc
                              Descricao = lcl_tools=>new_message(
                                                      number   = 101
                                                      severity = lcl_tools=>ms-success
-                                         )->if_message~get_text( ) ) to lt_historico.
+                                         )->if_message~get_text( ) ) TO lt_historico.
 
-           else.
+           ELSE.
              "NF não está liberada
              <f_nfeheader>-statusProc = 1.
-             append value #( IdNFe = <f_nfeheader>-Id
+             APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                              Etapa = <f_nfeheader>-atividade
                              Status = <f_nfeheader>-statusProc
                              Descricao = lcl_tools=>new_message(
                                                      number   = 001
                                                      severity = lcl_tools=>ms-error
-                                         )->if_message~get_text( ) ) to lt_historico.
-           endif.
+                                         )->if_message~get_text( ) ) TO lt_historico.
+           ENDIF.
 
-         else.
+         ELSE.
            "Não foi possivel determinar o status da NF
            <f_nfeheader>-statusProc = 1.
-           append value #( IdNFe = <f_nfeheader>-Id
+           APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                            Etapa = <f_nfeheader>-atividade
                            Status = <f_nfeheader>-statusProc
                            Descricao = lcl_tools=>new_message(
                                                    number   = 001
                                                    severity = lcl_tools=>ms-error
-                                       )->if_message~get_text( ) ) to lt_historico.
-         endif.
+                                       )->if_message~get_text( ) ) TO lt_historico.
+         ENDIF.
 
 
-         check <f_nfeheader>-statusProc = 3.
+         CHECK <f_nfeheader>-statusProc = 3.
 
          <f_nfeheader>-atividade = 200.
-         data(ls_nfemonitorh) = me->map_nfeh_tables_to_entity( i_nfeheader = <f_nfeheader>
-                                                               i_nfeissuer = cond #( when line_exists( it_nfeissue[ id = <f_nfeheader>-Id ] ) then it_nfeissue[ id = <f_nfeheader>-Id ] )
-                                                               i_nferecipient = cond #( when line_exists( it_nferecip[ id = <f_nfeheader>-Id ] ) then it_nferecip[ id = <f_nfeheader>-Id ] )
-                                                               i_nfeicmstaxtot = cond #( when line_exists( it_icmstax_tot[ id = <f_nfeheader>-Id ] ) then it_icmstax_tot[ id = <f_nfeheader>-Id ] )
-                                                               i_nfeprotocolo = cond #( when line_exists( it_nfeprot[ id = <f_nfeheader>-Id ] ) then it_nfeprot[ id = <f_nfeheader>-Id ] ) ).
+         DATA(ls_nfemonitorh) = me->map_nfeh_tables_to_entity( i_nfeheader = <f_nfeheader>
+                                                               i_nfeissuer = COND #( WHEN line_exists( it_nfeissue[ id = <f_nfeheader>-Id ] ) THEN it_nfeissue[ id = <f_nfeheader>-Id ] )
+                                                               i_nferecipient = COND #( WHEN line_exists( it_nferecip[ id = <f_nfeheader>-Id ] ) THEN it_nferecip[ id = <f_nfeheader>-Id ] )
+                                                               i_nfeicmstaxtot = COND #( WHEN line_exists( it_icmstax_tot[ id = <f_nfeheader>-Id ] ) THEN it_icmstax_tot[ id = <f_nfeheader>-Id ] )
+                                                               i_nfeprotocolo = COND #( WHEN line_exists( it_nfeprot[ id = <f_nfeheader>-Id ] ) THEN it_nfeprot[ id = <f_nfeheader>-Id ] ) ).
 
 
          "Determina Empresa e Local de negocio a partir do destinario
-         clear: failed, mapped, reported.
-         me->determina_empresa( changing cs_header = ls_nfemonitorh
+         CLEAR: failed, mapped, reported.
+         me->determina_empresa( CHANGING cs_header = ls_nfemonitorh
                                          mapped    = mapped
                                          failed    = failed
                                          reported  = reported ).
 
-         if failed-_nfemonitorh is not initial.
+         IF failed-_nfemonitorh IS NOT INITIAL.
            <f_nfeheader>-statusProc = 1.
-           lt_historico = value #( base lt_historico
-                                   for line in reported-_nfemonitorh
+           lt_historico = VALUE #( BASE lt_historico
+                                   FOR line IN reported-_nfemonitorh
                                    ( IdNFe = <f_nfeheader>-Id
                                      Etapa = <f_nfeheader>-atividade
                                      Status = <f_nfeheader>-statusProc
                                      Descricao = line-%msg->if_message~get_text( ) ) ).
-         endif.
+         ENDIF.
 
 
-         check <f_nfeheader>-statusProc = 3.
+         CHECK <f_nfeheader>-statusProc = 3.
          <f_nfeheader>-bukrs = ls_nfemonitorh-empresa.
          <f_nfeheader>-branch = ls_nfemonitorh-localdenegocio.
 
 
 
          ""Atribução Pedido/Item (validacao_geral)
-         clear: failed, mapped, reported.
+         CLEAR: failed, mapped, reported.
 
-         data(itens_sem_pedido) = me->validacao_geral(
-           exporting
+         DATA(itens_sem_pedido) = me->validacao_geral(
+           EXPORTING
              is_header = ls_nfemonitorh
-             it_items  = value #( for item in lt_nfemonitori where ( ChaveNFe = <f_nfeheader>-Id ) ( item ) )
-           changing
+             it_items  = VALUE #( FOR item IN lt_nfemonitori WHERE ( ChaveNFe = <f_nfeheader>-Id ) ( item ) )
+           CHANGING
              mapped    = mapped
              failed    = failed
              reported  = reported
          ).
 
-         if failed-_nfemonitorh is not initial.
+         IF failed-_nfemonitorh IS NOT INITIAL.
            <f_nfeheader>-statusProc = 1.
-           lt_historico = value #( base lt_historico
-                                   for line in reported-_nfemonitorh
+           lt_historico = VALUE #( BASE lt_historico
+                                   FOR line IN reported-_nfemonitorh
                                    ( IdNFe = <f_nfeheader>-Id
                                      Etapa = <f_nfeheader>-atividade
                                      Status = <f_nfeheader>-statusProc
                                      Descricao = line-%msg->if_message~get_text( ) ) ).
 
-         elseif itens_sem_pedido eq abap_true.
+         ELSEIF itens_sem_pedido EQ abap_true.
            <f_nfeheader>-statusProc = 2.
-           append value #( IdNFe = <f_nfeheader>-Id
+           APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                            Etapa = <f_nfeheader>-atividade
                            Status = <f_nfeheader>-statusProc
                            Descricao = lcl_tools=>new_message(
                                                    number   = 004
                                                    severity = lcl_tools=>ms-warning
-                                       )->if_message~get_text( ) ) to lt_historico.
-         endif.
+                                       )->if_message~get_text( ) ) TO lt_historico.
+         ENDIF.
 
-         check <f_nfeheader>-statusProc = 3.
+         CHECK <f_nfeheader>-statusProc = 3.
 
          <f_nfeheader>-atividade = 300.
-         append value #( IdNFe = <f_nfeheader>-Id
+         APPEND VALUE #( IdNFe = <f_nfeheader>-Id
                          Etapa = <f_nfeheader>-atividade
                          Status = <f_nfeheader>-statusProc
                          Descricao = lcl_tools=>new_message(
                                                   number   = 102
                                                   severity = lcl_tools=>ms-success
-                                     )->if_message~get_text( ) ) to lt_historico.
+                                     )->if_message~get_text( ) ) TO lt_historico.
 
          "Validação Impostos
 
-       endloop.
+       ENDLOOP.
 
-       modify /EXEDMINB/t_nfeheader from table @lt_final_nfeheader.
-     endif.
+       MODIFY /EXEDMINB/t_nfeheader FROM TABLE @lt_final_nfeheader.
+     ENDIF.
 
-     if it_nfeissue is not initial.
-       modify /EXEDMINB/t_nfeissuer from table @it_nfeissue.
-     endif.
+     IF it_nfeissue IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeissuer FROM TABLE @it_nfeissue.
+     ENDIF.
 
-     if it_nfeissueaddr is not initial.
-       modify /EXEDMINB/t_nfeissueraddr from table @it_nfeissueaddr.
-     endif.
+     IF it_nfeissueaddr IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeissueraddr FROM TABLE @it_nfeissueaddr.
+     ENDIF.
 
-     if it_nferecip is not initial.
-       modify /EXEDMINB/t_nferecipient from table @it_nferecip.
-     endif.
+     IF it_nferecip IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nferecipient FROM TABLE @it_nferecip.
+     ENDIF.
 
-     if it_nferecipaddr is not initial.
-       modify /EXEDMINB/t_nferecipaddr from table @it_nferecipaddr.
-     endif.
+     IF it_nferecipaddr IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nferecipaddr FROM TABLE @it_nferecipaddr.
+     ENDIF.
 
-     if it_nfeitem is not initial.
-       modify /EXEDMINB/t_nfeitem from table @lt_nfeitem.
-     endif.
+     IF it_nfeitem IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeitem FROM TABLE @lt_nfeitem.
+     ENDIF.
 
-     if it_icms00 is not initial.
-       modify /EXEDMINB/t_nfetaxicms00 from table @it_icms00.
-     endif.
+     IF it_icms00 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms00 FROM TABLE @it_icms00.
+     ENDIF.
 
-     if it_icms02 is not initial.
-       modify /EXEDMINB/t_nfetaxicms02 from table @it_icms02.
-     endif.
+     IF it_icms02 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms02 FROM TABLE @it_icms02.
+     ENDIF.
 
-     if it_icms10 is not initial.
-       modify /EXEDMINB/t_nfetaxicms10 from table @it_icms10.
-     endif.
+     IF it_icms10 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms10 FROM TABLE @it_icms10.
+     ENDIF.
 
-     if it_icms15 is not initial.
-       modify /EXEDMINB/t_nfetaxicms15 from table @it_icms15.
-     endif.
+     IF it_icms15 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms15 FROM TABLE @it_icms15.
+     ENDIF.
 
-     if it_icms20 is not initial.
-       modify /EXEDMINB/t_nfetaxicms20 from table @it_icms20.
-     endif.
+     IF it_icms20 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms20 FROM TABLE @it_icms20.
+     ENDIF.
 
-     if it_icms30 is not initial.
-       modify /EXEDMINB/t_nfetaxicms30 from table @it_icms30.
-     endif.
+     IF it_icms30 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms30 FROM TABLE @it_icms30.
+     ENDIF.
 
-     if it_icms40 is not initial.
-       modify /EXEDMINB/t_nfetaxicms40 from table @it_icms40.
-     endif.
+     IF it_icms40 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms40 FROM TABLE @it_icms40.
+     ENDIF.
 
-     if it_icms51 is not initial.
-       modify /EXEDMINB/t_nfetaxicms51 from table @it_icms51.
-     endif.
+     IF it_icms51 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms51 FROM TABLE @it_icms51.
+     ENDIF.
 
-     if it_icms53 is not initial.
-       modify /EXEDMINB/t_nfetaxicms53 from table @it_icms53.
-     endif.
+     IF it_icms53 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms53 FROM TABLE @it_icms53.
+     ENDIF.
 
-     if it_icms60 is not initial.
-       modify /EXEDMINB/t_nfetaxicms60 from table @it_icms60.
-     endif.
+     IF it_icms60 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms60 FROM TABLE @it_icms60.
+     ENDIF.
 
-     if it_icms61 is not initial.
-       modify /EXEDMINB/t_nfetaxicms61 from table @it_icms61.
-     endif.
+     IF it_icms61 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms61 FROM TABLE @it_icms61.
+     ENDIF.
 
-     if it_icms70 is not initial.
-       modify /EXEDMINB/t_nfetaxicms70 from table @it_icms70.
-     endif.
+     IF it_icms70 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms70 FROM TABLE @it_icms70.
+     ENDIF.
 
-     if it_icms90 is not initial.
-       modify /EXEDMINB/t_nfetaxicms90 from table @it_icms90.
-     endif.
+     IF it_icms90 IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicms90 FROM TABLE @it_icms90.
+     ENDIF.
 
-     if it_icmsst is not initial.
-       modify /EXEDMINB/t_nfetaxicmsst from table @it_icmsst.
-     endif.
+     IF it_icmsst IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxicmsst FROM TABLE @it_icmsst.
+     ENDIF.
 
-     if it_icmspart is not initial.
-       modify /EXEDMINB/t_nfetxicmspart from table @it_icmspart.
-     endif.
+     IF it_icmspart IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetxicmspart FROM TABLE @it_icmspart.
+     ENDIF.
 
-     if it_ii is not initial.
-       modify /EXEDMINB/t_nfetaxii from table @it_ii.
-     endif.
+     IF it_ii IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxii FROM TABLE @it_ii.
+     ENDIF.
 
-     if it_ipi is not initial.
-       modify /EXEDMINB/t_nfetaxipi from table @it_ipi.
-     endif.
+     IF it_ipi IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxipi FROM TABLE @it_ipi.
+     ENDIF.
 
-     if it_cofins is not initial.
-       modify /EXEDMINB/t_nfetaxcofins from table @it_cofins.
-     endif.
+     IF it_cofins IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxcofins FROM TABLE @it_cofins.
+     ENDIF.
 
-     if it_pis is not initial.
-       modify /EXEDMINB/t_nfetaxpis from table @it_pis.
-     endif.
+     IF it_pis IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxpis FROM TABLE @it_pis.
+     ENDIF.
 
-     if it_pisst is not initial.
-       modify /EXEDMINB/t_nfetaxpisst from table @it_pisst.
-     endif.
+     IF it_pisst IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxpisst FROM TABLE @it_pisst.
+     ENDIF.
 
-     if it_cofinsst is not initial.
-       modify /EXEDMINB/t_nfetxcofinsst from table @it_cofinsst.
-     endif.
+     IF it_cofinsst IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetxcofinsst FROM TABLE @it_cofinsst.
+     ENDIF.
 
-     if it_icmsufdest is not initial.
-       modify /EXEDMINB/t_nfeicmsufdest from table @it_icmsufdest.
-     endif.
+     IF it_icmsufdest IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeicmsufdest FROM TABLE @it_icmsufdest.
+     ENDIF.
 
-     if it_icmstax_tot is not initial.
-       modify /EXEDMINB/t_nfeicmstaxTot from table @it_icmstax_tot.
-     endif.
+     IF it_icmstax_tot IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeicmstaxTot FROM TABLE @it_icmstax_tot.
+     ENDIF.
 
-     if it_transp is not initial.
-       modify /EXEDMINB/t_nfetransport from table @it_transp.
-     endif.
+     IF it_transp IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetransport FROM TABLE @it_transp.
+     ENDIF.
 
-     if it_carrier is not initial.
-       modify /EXEDMINB/t_nfecarrier from table @it_carrier.
-     endif.
+     IF it_carrier IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfecarrier FROM TABLE @it_carrier.
+     ENDIF.
 
-     if it_rettransp is not initial.
-       modify /EXEDMINB/t_nfetranspret from table @it_rettransp.
-     endif.
+     IF it_rettransp IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetranspret FROM TABLE @it_rettransp.
+     ENDIF.
 
-     if it_veh is not initial.
-       modify /EXEDMINB/t_nfetranspveh from table @it_veh.
-     endif.
+     IF it_veh IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetranspveh FROM TABLE @it_veh.
+     ENDIF.
 
-     if it_tow is not initial.
-       modify /EXEDMINB/t_nfetransptow from table @it_tow.
-     endif.
+     IF it_tow IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetransptow FROM TABLE @it_tow.
+     ENDIF.
 
-     if it_vol is not initial.
-       modify /EXEDMINB/t_nfetranspvol from table @it_vol.
-     endif.
+     IF it_vol IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetranspvol FROM TABLE @it_vol.
+     ENDIF.
 
-     if it_seal is not initial.
-       insert /EXEDMINB/t_securityseal from table @it_seal.
-     endif.
+     IF it_seal IS NOT INITIAL.
+       INSERT /EXEDMINB/t_securityseal FROM TABLE @it_seal.
+     ENDIF.
 
-     if it_invoice is not initial.
-       modify /EXEDMINB/t_nfeinvoice from table @it_invoice.
-     endif.
+     IF it_invoice IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeinvoice FROM TABLE @it_invoice.
+     ENDIF.
 
-     if it_install is not initial.
-       modify /EXEDMINB/t_nfeinstallm from table @it_install.
-     endif.
+     IF it_install IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeinstallm FROM TABLE @it_install.
+     ENDIF.
 
-     if it_payment is not initial.
-       modify /EXEDMINB/t_nfepayment from table @it_payment.
-     endif.
+     IF it_payment IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfepayment FROM TABLE @it_payment.
+     ENDIF.
 
-     if it_paycard is not initial.
-       modify /EXEDMINB/t_paymentcard from table @it_paycard.
-     endif.
+     IF it_paycard IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_paymentcard FROM TABLE @it_paycard.
+     ENDIF.
 
-     if it_addinform is not initial.
-       modify /EXEDMINB/t_nfeaddinform from table @it_addinform.
-     endif.
+     IF it_addinform IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfeaddinform FROM TABLE @it_addinform.
+     ENDIF.
 
-     if it_taxinform is not initial.
-       modify /EXEDMINB/t_nfetaxinform from table @it_taxinform.
-     endif.
+     IF it_taxinform IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetaxinform FROM TABLE @it_taxinform.
+     ENDIF.
 
-     if it_txpayerinf is not initial.
-       modify /EXEDMINB/t_nfetxpayerinf from table @it_txpayerinf.
-     endif.
+     IF it_txpayerinf IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfetxpayerinf FROM TABLE @it_txpayerinf.
+     ENDIF.
 
-     if it_legprocref is not initial.
-       modify /EXEDMINB/t_nfelegprocref from table @it_legprocref.
-     endif.
+     IF it_legprocref IS NOT INITIAL.
+       MODIFY /EXEDMINB/t_nfelegprocref FROM TABLE @it_legprocref.
+     ENDIF.
 
-     if it_nfeprot is not initial.
-       modify /EXEDMINB/T_NFEProtocolo from table @it_nfeprot.
-     endif.
+     IF it_nfeprot IS NOT INITIAL.
+       MODIFY /EXEDMINB/T_NFEProtocolo FROM TABLE @it_nfeprot.
+     ENDIF.
 
-     if it_files is not initial.
-       modify /exedminb/t_nfefiles from table @it_files.
-     endif.
+     IF it_files IS NOT INITIAL.
+       MODIFY /exedminb/t_nfefiles FROM TABLE @it_files.
+     ENDIF.
 
-     if lt_historico is not initial.
-       modify entities of /exedminb/i_historico
-          entity Historico
-          create fields ( IdNFe Etapa Status Descricao )
-          with value #( for line_hist in lt_historico index into lv_idx ( %cid = |Hist_Reg_{ line_hist-IdNfe }_{ lv_idx }|
+     IF lt_historico IS NOT INITIAL.
+       MODIFY ENTITIES OF /exedminb/i_historico
+          ENTITY Historico
+          CREATE FIELDS ( IdNFe Etapa Status Descricao )
+          WITH VALUE #( FOR line_hist IN lt_historico INDEX INTO lv_idx ( %cid = |Hist_Reg_{ line_hist-IdNfe }_{ lv_idx }|
                                                                           Id = line_hist-Id
                                                                           IdNfe = line_hist-IdNfe
                                                                           IdHistorico = line_hist-IdHistorico
                                                                           Etapa = line_hist-Etapa
                                                                           Status = line_hist-Status
                                                                           Descricao = line_hist-Descricao ) ).
-     endif.
+     ENDIF.
 
-   endmethod.
+   ENDMETHOD.

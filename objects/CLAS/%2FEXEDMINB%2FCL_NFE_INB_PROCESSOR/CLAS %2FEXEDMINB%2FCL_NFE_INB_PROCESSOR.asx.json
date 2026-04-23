@@ -146,6 +146,13 @@
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "MTDTYPE2":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"INICIALIZAR_NOVAS_NFS",
     "CMPTYPE":1,
     "MTDTYPE":0,
@@ -175,6 +182,13 @@
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"REVALIDA_AUTORIZACAO",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "MTDTYPE2":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
     "CMPTYPE":1,
     "MTDTYPE":0,
     "MTDTYPE2":0
@@ -977,7 +991,7 @@
     "EDITORDER":11,
     "LOCKED":"",
     "DISPID":0,
-    "R3RELEASE":"918",
+    "R3RELEASE":"",
     "AUTHOR":"",
     "CREATEDON":"2026-03-12",
     "CHANGEDBY":"",
@@ -1098,6 +1112,65 @@
     "R3RELEASE":"",
     "AUTHOR":"",
     "CREATEDON":"2025-11-11",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "MTDDECLTYP":0,
+    "MTDABSTRCT":"",
+    "MTDFINAL":"",
+    "DSRNOTEOM":"",
+    "EDTX":"",
+    "MTDNEWEXC":"",
+    "MTDREPLACE":"",
+    "MTDOPTNL":"",
+    "MTDSQLSERVICE":"",
+    "MTDAMDPRDONLY":"",
+    "MTDAMDPCDSCLNT":"",
+    "MTDAMDPCLNTINDEP":"",
+    "ATTDECLTYP":0,
+    "ATTDYNAMIC":"",
+    "ATTGETMTD":"",
+    "ATTSETMTD":"",
+    "ATTRDONLY":"",
+    "ATTVALUE":"",
+    "ATTPERSIST":"",
+    "ATTBUSOBJ":"",
+    "ATTKEYFLD":"",
+    "ATTEXPVIRT":0,
+    "EVTDECLTYP":0,
+    "TYPDUMMY":"",
+    "TYPTYPE":0,
+    "TYPE":"",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "REFCLSNAME":"",
+    "REFINTNAME":"",
+    "REFCMPNAME":"",
+    "BCMTDINST":"",
+    "BCMTDCAT":0,
+    "BCMTDDIA":"",
+    "BCMTDCOM":"",
+    "BCMTDSYN":0,
+    "BCEVTCAT":0,
+    "TYPESRC_LENG":0,
+    "TYPESRC":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "VERSION":1,
+    "ALIAS":"",
+    "REDEFIN":"",
+    "EXPOSURE":0,
+    "STATE":1,
+    "EDITORDER":1,
+    "LOCKED":"",
+    "DISPID":0,
+    "R3RELEASE":"918",
+    "AUTHOR":"",
+    "CREATEDON":"2026-04-02",
     "CHANGEDBY":"",
     "CHANGEDON":"0000-00-00",
     "MTDDECLTYP":0,
@@ -1440,6 +1513,65 @@
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "VERSION":1,
+    "ALIAS":"",
+    "REDEFIN":"",
+    "EXPOSURE":2,
+    "STATE":1,
+    "EDITORDER":16,
+    "LOCKED":"",
+    "DISPID":0,
+    "R3RELEASE":"918",
+    "AUTHOR":"",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "MTDDECLTYP":0,
+    "MTDABSTRCT":"",
+    "MTDFINAL":"",
+    "DSRNOTEOM":"",
+    "EDTX":"",
+    "MTDNEWEXC":"",
+    "MTDREPLACE":"",
+    "MTDOPTNL":"",
+    "MTDSQLSERVICE":"",
+    "MTDAMDPRDONLY":"",
+    "MTDAMDPCDSCLNT":"",
+    "MTDAMDPCLNTINDEP":"",
+    "ATTDECLTYP":0,
+    "ATTDYNAMIC":"",
+    "ATTGETMTD":"",
+    "ATTSETMTD":"",
+    "ATTRDONLY":"",
+    "ATTVALUE":"",
+    "ATTPERSIST":"",
+    "ATTBUSOBJ":"",
+    "ATTKEYFLD":"",
+    "ATTEXPVIRT":0,
+    "EVTDECLTYP":0,
+    "TYPDUMMY":"",
+    "TYPTYPE":0,
+    "TYPE":"",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "REFCLSNAME":"",
+    "REFINTNAME":"",
+    "REFCMPNAME":"",
+    "BCMTDINST":"",
+    "BCMTDCAT":0,
+    "BCMTDDIA":"",
+    "BCMTDCOM":"",
+    "BCMTDSYN":0,
+    "BCEVTCAT":0,
+    "TYPESRC_LENG":0,
+    "TYPESRC":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"TT_ADDINFORM",
     "VERSION":1,
     "ALIAS":"",
@@ -1495,7 +1627,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_addinform    type standard table of /EXEDMINB/t_nfeaddinform\r\n"
+    "TYPESRC":"tt_addinform    TYPE STANDARD TABLE OF /EXEDMINB/t_nfeaddinform\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1554,7 +1686,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":63,
-    "TYPESRC":"tt_carrier      type standard table of /EXEDMINB/t_nfecarrier\r\n"
+    "TYPESRC":"tt_carrier      TYPE STANDARD TABLE OF /EXEDMINB/t_nfecarrier\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1613,7 +1745,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_cofins       type standard table of /EXEDMINB/t_nfetaxcofins\r\n"
+    "TYPESRC":"tt_cofins       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxcofins\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1672,7 +1804,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_cofinsst     type standard table of /EXEDMINB/t_nfetxcofinsst\r\n"
+    "TYPESRC":"tt_cofinsst     TYPE STANDARD TABLE OF /EXEDMINB/t_nfetxcofinsst\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1731,7 +1863,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":68,
-    "TYPESRC":"tt_delivery     type standard table of /exedminb/i_nfeminbdelivery\r\n"
+    "TYPESRC":"tt_delivery     TYPE STANDARD TABLE OF /exedminb/i_nfeminbdelivery\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1790,7 +1922,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":61,
-    "TYPESRC":"tt_files        type standard table of /exedminb/t_nfefiles\r\n"
+    "TYPESRC":"tt_files        TYPE STANDARD TABLE OF /exedminb/t_nfefiles\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1849,7 +1981,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms00       type standard table of /EXEDMINB/t_nfetaxicms00\r\n"
+    "TYPESRC":"tt_icms00       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms00\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1908,7 +2040,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms02       type standard table of /EXEDMINB/t_nfetaxicms02\r\n"
+    "TYPESRC":"tt_icms02       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms02\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -1967,7 +2099,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms10       type standard table of /EXEDMINB/t_nfetaxicms10\r\n"
+    "TYPESRC":"tt_icms10       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms10\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2026,7 +2158,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms15       type standard table of /EXEDMINB/t_nfetaxicms15\r\n"
+    "TYPESRC":"tt_icms15       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms15\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2085,7 +2217,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms20       type standard table of /EXEDMINB/t_nfetaxicms20\r\n"
+    "TYPESRC":"tt_icms20       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms20\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2144,7 +2276,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms30       type standard table of /EXEDMINB/t_nfetaxicms30\r\n"
+    "TYPESRC":"tt_icms30       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms30\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2203,7 +2335,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms40       type standard table of /EXEDMINB/t_nfetaxicms40\r\n"
+    "TYPESRC":"tt_icms40       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms40\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2262,7 +2394,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms51       type standard table of /EXEDMINB/t_nfetaxicms51\r\n"
+    "TYPESRC":"tt_icms51       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms51\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2321,7 +2453,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms53       type standard table of /EXEDMINB/t_nfetaxicms53\r\n"
+    "TYPESRC":"tt_icms53       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms53\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2380,7 +2512,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms60       type standard table of /EXEDMINB/t_nfetaxicms60\r\n"
+    "TYPESRC":"tt_icms60       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms60\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2439,7 +2571,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms61       type standard table of /EXEDMINB/t_nfetaxicms61\r\n"
+    "TYPESRC":"tt_icms61       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms61\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2498,7 +2630,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms70       type standard table of /EXEDMINB/t_nfetaxicms70\r\n"
+    "TYPESRC":"tt_icms70       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms70\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2557,7 +2689,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icms90       type standard table of /EXEDMINB/t_nfetaxicms90\r\n"
+    "TYPESRC":"tt_icms90       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicms90\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2616,7 +2748,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_icmspart     type standard table of /EXEDMINB/t_nfetxicmspart\r\n"
+    "TYPESRC":"tt_icmspart     TYPE STANDARD TABLE OF /EXEDMINB/t_nfetxicmspart\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2675,7 +2807,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_icmsst       type standard table of /EXEDMINB/t_nfetaxicmsst\r\n"
+    "TYPESRC":"tt_icmsst       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxicmsst\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2734,7 +2866,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_icmstax_tot  type standard table of /EXEDMINB/t_nfeicmstaxTot\r\n"
+    "TYPESRC":"tt_icmstax_tot  TYPE STANDARD TABLE OF /EXEDMINB/t_nfeicmstaxTot\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2793,7 +2925,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_icmsufdest   type standard table of /EXEDMINB/t_nfeicmsufdest\r\n"
+    "TYPESRC":"tt_icmsufdest   TYPE STANDARD TABLE OF /EXEDMINB/t_nfeicmsufdest\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2852,7 +2984,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":61,
-    "TYPESRC":"tt_ii           type standard table of /EXEDMINB/t_nfetaxii\r\n"
+    "TYPESRC":"tt_ii           TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxii\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2911,7 +3043,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":64,
-    "TYPESRC":"tt_install      type standard table of /EXEDMINB/t_nfeinstallm\r\n"
+    "TYPESRC":"tt_install      TYPE STANDARD TABLE OF /EXEDMINB/t_nfeinstallm\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -2970,7 +3102,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":63,
-    "TYPESRC":"tt_invoice      type standard table of /EXEDMINB/t_nfeinvoice\r\n"
+    "TYPESRC":"tt_invoice      TYPE STANDARD TABLE OF /EXEDMINB/t_nfeinvoice\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3029,7 +3161,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":62,
-    "TYPESRC":"tt_ipi          type standard table of /EXEDMINB/t_nfetaxipi\r\n"
+    "TYPESRC":"tt_ipi          TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxipi\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3088,7 +3220,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_legprocref   type standard table of /EXEDMINB/t_nfelegprocref\r\n"
+    "TYPESRC":"tt_legprocref   TYPE STANDARD TABLE OF /EXEDMINB/t_nfelegprocref\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3147,7 +3279,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":62,
-    "TYPESRC":"tt_nfeheader    type standard table of /EXEDMINB/t_nfeheader\r\n"
+    "TYPESRC":"tt_nfeheader    TYPE STANDARD TABLE OF /EXEDMINB/t_nfeheader\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3206,7 +3338,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":62,
-    "TYPESRC":"tt_nfeissue     type standard table of /EXEDMINB/t_nfeissuer\r\n"
+    "TYPESRC":"tt_nfeissue     TYPE STANDARD TABLE OF /EXEDMINB/t_nfeissuer\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3265,7 +3397,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_nfeissueaddr type standard table of /EXEDMINB/t_nfeissueraddr\r\n"
+    "TYPESRC":"tt_nfeissueaddr TYPE STANDARD TABLE OF /EXEDMINB/t_nfeissueraddr\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3324,7 +3456,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":60,
-    "TYPESRC":"tt_nfeitem      type standard table of /EXEDMINB/t_nfeitem\r\n"
+    "TYPESRC":"tt_nfeitem      TYPE STANDARD TABLE OF /EXEDMINB/t_nfeitem\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3383,7 +3515,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_nfeprot      type standard table of /EXEDMINB/t_nfeprotocolo\r\n"
+    "TYPESRC":"tt_nfeprot      TYPE STANDARD TABLE OF /EXEDMINB/t_nfeprotocolo\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3442,7 +3574,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_nferecip     type standard table of /EXEDMINB/t_nferecipient\r\n"
+    "TYPESRC":"tt_nferecip     TYPE STANDARD TABLE OF /EXEDMINB/t_nferecipient\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3501,7 +3633,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_nferecipaddr type standard table of /EXEDMINB/t_nferecipaddr\r\n"
+    "TYPESRC":"tt_nferecipaddr TYPE STANDARD TABLE OF /EXEDMINB/t_nferecipaddr\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3560,7 +3692,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":64,
-    "TYPESRC":"tt_paycard      type standard table of /EXEDMINB/t_paymentcard\r\n"
+    "TYPESRC":"tt_paycard      TYPE STANDARD TABLE OF /EXEDMINB/t_paymentcard\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3619,7 +3751,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":63,
-    "TYPESRC":"tt_payment      type standard table of /EXEDMINB/t_nfepayment\r\n"
+    "TYPESRC":"tt_payment      TYPE STANDARD TABLE OF /EXEDMINB/t_nfepayment\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3678,7 +3810,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":62,
-    "TYPESRC":"tt_pis          type standard table of /EXEDMINB/t_nfetaxpis\r\n"
+    "TYPESRC":"tt_pis          TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxpis\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3737,7 +3869,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":64,
-    "TYPESRC":"tt_pisst        type standard table of /EXEDMINB/t_nfetaxpisst\r\n"
+    "TYPESRC":"tt_pisst        TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxpisst\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3796,7 +3928,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":61,
-    "TYPESRC":"tt_rangesupplier type table of y_rg_supplier with empty key\r\n"
+    "TYPESRC":"tt_rangesupplier TYPE TABLE OF y_rg_supplier WITH EMPTY KEY\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3855,7 +3987,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_rettransp    type standard table of /EXEDMINB/t_nfetranspret\r\n"
+    "TYPESRC":"tt_rettransp    TYPE STANDARD TABLE OF /EXEDMINB/t_nfetranspret\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3914,7 +4046,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_seal         type standard table of /EXEDMINB/t_securityseal\r\n"
+    "TYPESRC":"tt_seal         TYPE STANDARD TABLE OF /EXEDMINB/t_securityseal\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -3973,7 +4105,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_taxinform    type standard table of /EXEDMINB/t_nfetaxinform\r\n"
+    "TYPESRC":"tt_taxinform    TYPE STANDARD TABLE OF /EXEDMINB/t_nfetaxinform\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4032,7 +4164,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_tow          type standard table of /EXEDMINB/t_nfetransptow\r\n"
+    "TYPESRC":"tt_tow          TYPE STANDARD TABLE OF /EXEDMINB/t_nfetransptow\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4091,7 +4223,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_transp       type standard table of /EXEDMINB/t_nfetransport\r\n"
+    "TYPESRC":"tt_transp       TYPE STANDARD TABLE OF /EXEDMINB/t_nfetransport\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4150,7 +4282,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"tt_txpayerinf   type standard table of /EXEDMINB/t_nfetxpayerinf\r\n"
+    "TYPESRC":"tt_txpayerinf   TYPE STANDARD TABLE OF /EXEDMINB/t_nfetxpayerinf\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4209,7 +4341,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_veh          type standard table of /EXEDMINB/t_nfetranspveh\r\n"
+    "TYPESRC":"tt_veh          TYPE STANDARD TABLE OF /EXEDMINB/t_nfetranspveh\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4268,7 +4400,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"tt_vol          type standard table of /EXEDMINB/t_nfetranspvol\r\n"
+    "TYPESRC":"tt_vol          TYPE STANDARD TABLE OF /EXEDMINB/t_nfetranspvol\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4386,7 +4518,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"yt_failed type response for failed early /exedminb/i_nfemonitorh\r\n"
+    "TYPESRC":"yt_failed TYPE RESPONSE FOR FAILED EARLY /exedminb/i_nfemonitorh\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4445,7 +4577,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"yt_mapped type response for mapped early /exedminb/i_nfemonitorh\r\n"
+    "TYPESRC":"yt_mapped TYPE RESPONSE FOR MAPPED EARLY /exedminb/i_nfemonitorh\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4504,7 +4636,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":71,
-    "TYPESRC":"yt_resported type response for reported early /exedminb/i_nfemonitorh\r\n"
+    "TYPESRC":"yt_resported TYPE RESPONSE FOR REPORTED EARLY /exedminb/i_nfemonitorh\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4563,7 +4695,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":53,
-    "TYPESRC":"y_data_header type table of /EXEDMINB/I_NFeMonitorH\r\n"
+    "TYPESRC":"y_data_header TYPE TABLE OF /EXEDMINB/I_NFeMonitorH\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4622,7 +4754,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":52,
-    "TYPESRC":"y_data_itens type table of /EXEDMINB/I_NFeMonitorI\r\n"
+    "TYPESRC":"y_data_itens TYPE TABLE OF /EXEDMINB/I_NFeMonitorI\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4681,7 +4813,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":55,
-    "TYPESRC":"y_data_itens_div type table of /exedminb/i_nfeitemdiv\r\n"
+    "TYPESRC":"y_data_itens_div TYPE TABLE OF /exedminb/i_nfeitemdiv\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4740,7 +4872,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":82,
-    "TYPESRC":"y_dividir_itens_key type table for action import /exedminb/i_nfemonitori~dividir\r\n"
+    "TYPESRC":"y_dividir_itens_key TYPE TABLE FOR ACTION IMPORT /exedminb/i_nfemonitori~dividir\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4799,7 +4931,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":84,
-    "TYPESRC":"y_eliminar_itens_key type table for action import /exedminb/i_nfemonitori~eliminar\r\n"
+    "TYPESRC":"y_eliminar_itens_key TYPE TABLE FOR ACTION IMPORT /exedminb/i_nfemonitori~eliminar\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4858,7 +4990,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":256,
-    "TYPESRC":"begin of y_fields_chngs_header,\r\n              id        type /exedminb/t_nfeheader-Id,\r\n              atividade type /exedminb/t_nfeheader-atividade,\r\n              cStat     type /EXEDMINB/T_NFEProtocolo-cStat,\r\n            end of y_fields_chngs_header\r\n"
+    "TYPESRC":"BEGIN OF y_fields_chngs_header,\r\n              id        TYPE /exedminb/t_nfeheader-Id,\r\n              atividade TYPE /exedminb/t_nfeheader-atividade,\r\n              cStat     TYPE /EXEDMINB/T_NFEProtocolo-cStat,\r\n            END OF y_fields_chngs_header\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4917,7 +5049,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":66,
-    "TYPESRC":"y_keys_header type table for read import /exedminb/i_nfemonitorh\r\n"
+    "TYPESRC":"y_keys_header TYPE TABLE FOR READ IMPORT /exedminb/i_nfemonitorh\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -4976,7 +5108,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":65,
-    "TYPESRC":"y_keys_itens type table for read import /exedminb/i_nfemonitori\r\n"
+    "TYPESRC":"y_keys_itens TYPE TABLE FOR READ IMPORT /exedminb/i_nfemonitori\r\n"
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
@@ -5035,7 +5167,7 @@
     "BCMTDSYN":0,
     "BCEVTCAT":0,
     "TYPESRC_LENG":247,
-    "TYPESRC":"begin of y_rg_supplier,\r\n              sign   type ddsign,\r\n              option type ddoption,\r\n              low    type I_PurchaseOrderAPI01-Supplier,\r\n              high   type I_PurchaseOrderAPI01-Supplier,\r\n            end of y_rg_supplier\r\n"
+    "TYPESRC":"BEGIN OF y_rg_supplier,\r\n              sign   TYPE ddsign,\r\n              option TYPE ddoption,\r\n              low    TYPE I_PurchaseOrderAPI01-Supplier,\r\n              high   TYPE I_PurchaseOrderAPI01-Supplier,\r\n            END OF y_rg_supplier\r\n"
    }
   ]
  },
@@ -5099,6 +5231,12 @@
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"INICIALIZAR_NOVAS_NFS",
     "LANGU":"P",
     "DESCRIPT":""
@@ -5124,6 +5262,12 @@
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"REVALIDA_AUTORIZACAO",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
     "LANGU":"P",
     "DESCRIPT":""
    },
@@ -5791,6 +5935,38 @@
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"EXECUTAR_MIRO",
     "SCONAME":"REPORTED",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_JSON",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_LINEID",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_TAXTYPE",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"RV_VALUE",
     "CMPTYPE":1,
     "MTDTYPE":0,
     "SCOTYPE":0
@@ -6494,6 +6670,46 @@
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"REVALIDA_AUTORIZACAO",
+    "SCONAME":"REPORTED",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"FAILED",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IS_HEADER",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IT_ITEMS",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"MAPPED",
+    "CMPTYPE":1,
+    "MTDTYPE":0,
+    "SCOTYPE":0
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
     "SCONAME":"REPORTED",
     "CMPTYPE":1,
     "MTDTYPE":0,
@@ -7541,6 +7757,114 @@
     "PARPASSTYP":1,
     "TYPTYPE":1,
     "TYPE":"YT_RESPORTED",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_JSON",
+    "VERSION":1,
+    "EDITORDER":1,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":0,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"STRING",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_LINEID",
+    "VERSION":1,
+    "EDITORDER":2,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":0,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/I_NFEMONITORI-ITEMNFE",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_TAXTYPE",
+    "VERSION":1,
+    "EDITORDER":3,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":0,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"STRING",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"RV_VALUE",
+    "VERSION":1,
+    "EDITORDER":4,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":3,
+    "PARPASSTYP":0,
+    "TYPTYPE":1,
+    "TYPE":"WRBTR",
     "TABLEOF":"",
     "SRCROW1":0,
     "SRCCOLUMN1":0,
@@ -9930,6 +10254,141 @@
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"FAILED",
+    "VERSION":1,
+    "EDITORDER":4,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":2,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/CL_NFE_INB_PROCESSOR=>YT_FAILED",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IS_HEADER",
+    "VERSION":1,
+    "EDITORDER":1,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":0,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/I_NFEMONITORH",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IT_ITEMS",
+    "VERSION":1,
+    "EDITORDER":2,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":0,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/CL_NFE_INB_PROCESSOR=>Y_DATA_ITENS",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"MAPPED",
+    "VERSION":1,
+    "EDITORDER":3,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":2,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/CL_NFE_INB_PROCESSOR=>YT_MAPPED",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"REPORTED",
+    "VERSION":1,
+    "EDITORDER":5,
+    "LOCKED":"",
+    "DISPID":0,
+    "AUTHOR":"SAP_CUSTOMER",
+    "CREATEDON":"2026-04-02",
+    "CHANGEDBY":"",
+    "CHANGEDON":"0000-00-00",
+    "PARDECLTYP":2,
+    "PARPASSTYP":1,
+    "TYPTYPE":1,
+    "TYPE":"/EXEDMINB/CL_NFE_INB_PROCESSOR=>YT_RESPORTED",
+    "TABLEOF":"",
+    "SRCROW1":0,
+    "SRCCOLUMN1":0,
+    "SRCROW2":0,
+    "SRCCOLUMN2":0,
+    "PARVALUE":"",
+    "PAROPTIONL":"",
+    "PARPREFERD":"",
+    "EXCDECLTYP":0,
+    "IS_RESUMABLE":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"VALIDACAO_GERAL",
     "SCONAME":"FAILED",
     "VERSION":1,
@@ -10352,6 +10811,34 @@
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"EXECUTAR_MIRO",
     "SCONAME":"REPORTED",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_JSON",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_LINEID",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"IV_TAXTYPE",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"GET_TAX_FROM_RESPONSE",
+    "SCONAME":"RV_VALUE",
     "LANGU":"P",
     "DESCRIPT":""
    },
@@ -10973,6 +11460,41 @@
    },
    {
     "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"FAILED",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IS_HEADER",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"IT_ITEMS",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"MAPPED",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "CMPNAME":"SIMULA_IMPOSTOS",
+    "SCONAME":"REPORTED",
+    "LANGU":"P",
+    "DESCRIPT":""
+   },
+   {
+    "CLSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "CMPNAME":"VALIDACAO_GERAL",
     "SCONAME":"FAILED",
     "LANGU":"P",
@@ -11143,6 +11665,18 @@
     "CLASSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
     "METHODINDX":19,
     "METHODNAME":"ENTRADA_MERCADORIA",
+    "FLAGS":0
+   },
+   {
+    "CLASSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "METHODINDX":20,
+    "METHODNAME":"GET_TAX_FROM_RESPONSE",
+    "FLAGS":0
+   },
+   {
+    "CLASSNAME":"/EXEDMINB/CL_NFE_INB_PROCESSOR",
+    "METHODINDX":21,
+    "METHODNAME":"SIMULA_IMPOSTOS",
     "FLAGS":0
    }
   ]
@@ -11362,6 +11896,28 @@
    },
    {
     "NAME":"/EXEDMINB/CL_NFE_INB_PROCESSORCM00J",
+    "VARCL":"X",
+    "DBAPL":"S",
+    "DBNA":"D$",
+    "SUBC":"I",
+    "APPL":"S",
+    "FIXPT":"X",
+    "LDBNAME":"D$S",
+    "UCCHECK":"X"
+   },
+   {
+    "NAME":"/EXEDMINB/CL_NFE_INB_PROCESSORCM00K",
+    "VARCL":"X",
+    "DBAPL":"S",
+    "DBNA":"D$",
+    "SUBC":"I",
+    "APPL":"S",
+    "FIXPT":"X",
+    "LDBNAME":"D$S",
+    "UCCHECK":"X"
+   },
+   {
+    "NAME":"/EXEDMINB/CL_NFE_INB_PROCESSORCM00L",
     "VARCL":"X",
     "DBAPL":"S",
     "DBNA":"D$",

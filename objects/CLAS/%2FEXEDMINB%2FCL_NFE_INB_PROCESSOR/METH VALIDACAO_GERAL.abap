@@ -1,198 +1,200 @@
-   method validacao_geral.
+   METHOD validacao_geral.
      "Validações Header
 
      "Valida Fornecedor XML x Pedido // Busca ID do emissor com base no CNPJ
-     data(ls_emissor) = lcl_api_hub_read=>read_supplier( taxnumber1 = conv #( is_header-Emitente ) ).
+     DATA(ls_emissor) = lcl_api_hub_read=>read_supplier( taxnumber1 = CONV #( is_header-Emitente ) ).
 
-     if ls_emissor-d-results is initial.
-       failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                        %key = value #( chavenfe = is_header-ChaveNFe )
+     IF ls_emissor-d-results IS INITIAL.
+       failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                        %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                         %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-       reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+       reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %msg = lcl_tools=>new_message(
                                                      number   = 005
                                                      severity = lcl_tools=>ms-error
                                                            v1 = lcl_tools=>format_cnpj( is_header-Emitente ) ) ) ).
 
-       return.
-     endif.
+       RETURN.
+     ENDIF.
 
-     read table ls_emissor-d-results index 1 into data(ls_supplier).
+     READ TABLE ls_emissor-d-results INDEX 1 INTO DATA(ls_supplier).
 
-     ls_supplier-supplier = |{ ls_supplier-supplier width = 10 align = right pad = '0' }|.
+     ls_supplier-supplier = |{ ls_supplier-supplier WIDTH = 10 ALIGN = RIGHT PAD = '0' }|.
 
      "Verifica se Emitente não bloqueados
-     if ls_supplier-businesspartnerisblocked ne abap_false.
-       failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                      %key = value #( chavenfe = is_header-ChaveNFe )
+     IF ls_supplier-businesspartnerisblocked NE abap_false.
+       failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                      %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                       %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-       reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+       reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %msg = lcl_tools=>new_message(
                                                      number   = 007
                                                      severity = lcl_tools=>ms-error
                                                            v1 = lcl_tools=>format_cnpj( is_header-Emitente ) ) ) ).
 
-       return.
-     endif.
+       RETURN.
+     ENDIF.
 
-     select * from /exedminb/i_ped_abertos as _PedAbertos
-             where _Pedabertos~Supplier eq @ls_supplier-supplier
-               and _Pedabertos~QtdEmAberto > 0
-             into table @data(lt_pedidosabertos).
+     SELECT * FROM /exedminb/i_ped_abertos AS _PedAbertos
+             WHERE _Pedabertos~Supplier EQ @ls_supplier-supplier
+               AND _Pedabertos~QtdEmAberto > 0
+             INTO TABLE @DATA(lt_pedidosabertos).
 
-     if lt_pedidosabertos is initial.
-       failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                        %key = value #( chavenfe = is_header-ChaveNFe )
+     IF lt_pedidosabertos IS INITIAL.
+       failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                        %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                         %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-       reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+       reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %msg = lcl_tools=>new_message(
                                                      number   = 008
                                                      severity = lcl_tools=>ms-error
                                                            v1 = lcl_tools=>format_cnpj( is_header-Emitente ) ) ) ).
 
-       return.
-     endif.
+       RETURN.
+     ENDIF.
 
 
      "Validações Itens
-     loop at it_items into data(ls_items) where Pedido is not initial
-                                            and ItemPedido is not initial.
+     LOOP AT it_items INTO DATA(ls_items) WHERE Pedido IS NOT INITIAL
+                                            AND ItemPedido IS NOT INITIAL.
 
        "Busca dados pedido/item
-       select single from I_PurchaseOrderAPI01      as _po
-               inner join I_PurchaseOrderItemAPI01  as _POItem on _po~PurchaseOrder = _POItem~PurchaseOrder
-               inner join /exedminb/i_ped_abertos   as _POIAberto on _POItem~PurchaseOrder = _POIAberto~Pedido
-                                                                 and _POItem~PurchaseOrderItem = _POIAberto~ItemPedido
-          left outer join I_Plant                   as _Centro on _Centro~Plant = _POItem~Plant
+       SELECT SINGLE FROM I_PurchaseOrderAPI01      AS _po
+               INNER JOIN I_PurchaseOrderItemAPI01  AS _POItem ON _po~PurchaseOrder = _POItem~PurchaseOrder
+               INNER JOIN /exedminb/i_ped_abertos   AS _POIAberto ON _POItem~PurchaseOrder = _POIAberto~Pedido
+                                                                 AND _POItem~PurchaseOrderItem = _POIAberto~ItemPedido
+          LEFT OUTER JOIN I_Plant                   AS _Centro ON _Centro~Plant = _POItem~Plant
 
-          left outer join I_ProductValuationBasic   as _pvb    on _pvb~Product = _POItem~Material
-                                                              and _pvb~ValuationArea = _POItem~Plant
+          LEFT OUTER JOIN I_ProductValuationBasic   AS _pvb    ON _pvb~Product = _POItem~Material
+                                                              AND _pvb~ValuationArea = _POItem~Plant
 
-        fields _po~PurchaseOrder, _POItem~PurchaseOrderItem, _po~PurchasingProcessingStatus, _pvb~ProductOriginType, _po~CompanyCode, _Centro~BusinessPlace,
-               _po~PurchasingDocumentDeletionCode, _po~Supplier, _po~Customer, _POItem~Material, _POItem~Plant, _POIAberto~QtdConsumida, _POIAberto~QtdEmAberto
+        FIELDS _po~PurchaseOrder, _POItem~PurchaseOrderItem, _po~PurchasingProcessingStatus, _pvb~ProductOriginType, _po~CompanyCode, _Centro~BusinessPlace,
+               _po~PurchasingDocumentDeletionCode, _po~Supplier, _po~Customer, _POItem~Material, _POItem~Plant, _POIAberto~QtdConsumida, _POIAberto~QtdEmAberto,
+               _POItem~br_ncm
 
-       where _po~PurchaseOrder eq @ls_items-Pedido
-         and _POItem~PurchaseOrderItem eq @ls_items-ItemPedido
-       into @data(ls_pedido).
+       WHERE _po~PurchaseOrder EQ @ls_items-Pedido
+         AND _POItem~PurchaseOrderItem EQ @ls_items-ItemPedido
+       INTO @DATA(ls_pedido).
 
        "Pedido existe?
-       if ls_pedido is initial.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido IS INITIAL.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 010
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido
                                                            v2 = ls_items-ItemPedido ) ) ).
-       endif.
+       ENDIF.
 
        "Valida Fornecedor XML = Fornecedor Pedido
-       if ls_pedido-Supplier ne ls_supplier-supplier.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-Supplier NE ls_supplier-supplier.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 009
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido ) ) ).
 
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
        "Valida Local Negocio Destinatario X Centro Pedido
-       if ls_pedido-BusinessPlace ne is_header-LocalDeNegocio or
-          ls_pedido-CompanyCode ne is_header-Empresa.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-BusinessPlace NE is_header-LocalDeNegocio OR
+          ls_pedido-CompanyCode NE is_header-Empresa.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 002
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido ) ) ).
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
        "Validar se pedido liberado
        "Validar se pedido/item está eliminado/bloqueado
-       if ls_pedido-PurchasingDocumentDeletionCode ne abap_false.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-PurchasingDocumentDeletionCode NE abap_false.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 011
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido
                                                            v2 = ls_items-ItemPedido ) ) ).
 
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
-       if ls_pedido-PurchasingProcessingStatus ne '05'.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-PurchasingProcessingStatus NE '05'.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 012
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido ) ) ).
 
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
        "Possui material?
-       if ls_pedido-Material is initial.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-Material IS INITIAL.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 014
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido
                                                            v2 = ls_items-ItemPedido ) ) ).
-       endif.
+       ENDIF.
 
 
-       data(ls_product_plant) = lcl_api_hub_read=>read_product_plant( Product = conv #( ls_pedido-Material )
-                                                                      Plant   = conv #( ls_pedido-Plant ) ).
+       DATA(ls_product_plant) = lcl_api_hub_read=>read_product_plant( Product = CONV #( ls_pedido-Material )
+                                                                      Plant   = CONV #( ls_pedido-Plant ) ).
 
        "Valida NCM
        ls_items-ncm = replace( val = ls_items-ncm sub = '.' with = '' occ = 0 ).
-       if ls_product_plant-d-results is initial.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_product_plant-d-results IS INITIAL.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 013
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_pedido-Material
                                                            v2 = ls_pedido-Plant ) ) ).
 
-         continue.
+         CONTINUE.
 
-       elseif not line_exists( ls_product_plant-d-results[ ConsumptionTaxCtrlCode = ls_items-ncm ] ).
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       ELSEIF NOT line_exists( ls_product_plant-d-results[ ConsumptionTaxCtrlCode = ls_items-ncm ] ) and
+                  ls_items-ncm ne ls_pedido-br_ncm.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 015
                                                      severity = lcl_tools=>ms-error
@@ -200,17 +202,17 @@
                                                            v2 = ls_items-ItemPedido
                                                            v3 = ls_pedido-Material  ) ) ).
 
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
 
        "Valida Origem
-       if ls_items-Origem ne ls_pedido-ProductOriginType.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_items-Origem NE ls_pedido-ProductOriginType.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 016
                                                      severity = lcl_tools=>ms-error
@@ -219,34 +221,34 @@
                                                            v3 = ls_pedido-Material
                                                            v4 = ls_pedido-Plant   ) ) ).
 
-         continue.
-       endif.
+         CONTINUE.
+       ENDIF.
 
 
        "Validar saldo quantidade disponivel
-       if ls_pedido-QtdEmAberto lt ls_items-Quantidade.
-         failed-_nfemonitorh = value #( ( %fail = value #( cause = if_abap_behv=>cause-unauthorized )
-                                          %key = value #( chavenfe = is_header-ChaveNFe )
+       IF ls_pedido-QtdEmAberto LT ls_items-Quantidade.
+         failed-_nfemonitorh = VALUE #( ( %fail = VALUE #( cause = if_abap_behv=>cause-unauthorized )
+                                          %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                           %action-etapa_200 = if_abap_behv=>mk-on ) ).
 
-         reported-_nfemonitorh = value #( ( %key = value #( chavenfe = is_header-ChaveNFe )
+         reported-_nfemonitorh = VALUE #( ( %key = VALUE #( chavenfe = is_header-ChaveNFe )
                                             %msg = lcl_tools=>new_message(
                                                      number   = 017
                                                      severity = lcl_tools=>ms-error
                                                            v1 = ls_items-Pedido
                                                            v2 = ls_items-ItemPedido ) ) ).
-         continue.
-       endif.
-     endloop.
+         CONTINUE.
+       ENDIF.
+     ENDLOOP.
 
      "Se n apresentou erro nos itens com pedido item, verifica se há linhas
      "com pedido ou item vazio para status pendente açao usuario
-     if failed-_nfemonitorh is initial.
-       loop at it_items transporting no fields where Pedido is initial
-                                                  or ItemPedido is initial.
+     IF failed-_nfemonitorh IS INITIAL.
+       LOOP AT it_items TRANSPORTING NO FIELDS WHERE Pedido IS INITIAL
+                                                  OR ItemPedido IS INITIAL.
          itens_sem_pedido = abap_true.
-         exit.
-       endloop.
+         EXIT.
+       ENDLOOP.
 
-     endif.
-   endmethod.
+     ENDIF.
+   ENDMETHOD.
